@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC CSE - Advent of Europeans in India | Practice Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        exam: {
+                            bg: '#f8fafc',
+                            card: '#ffffff',
+                            primary: '#1e40af',
+                            success: '#059669',
+                            error: '#dc2626',
+                            warning: '#d97706',
+                            muted: '#64748b',
+                            border: '#e2e8f0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: #f1f5f9; }
+        
+        .option-btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .option-btn:hover:not(.selected):not(.correct):not(.wrong) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .option-btn.selected {
+            background: #dbeafe !important;
+            border-color: #1e40af !important;
+            color: #1e40af !important;
+        }
+        .option-btn.correct {
+            background: #d1fae5 !important;
+            border-color: #059669 !important;
+            color: #059669 !important;
+        }
+        .option-btn.wrong {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #dc2626 !important;
+        }
+        .nav-dot {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 2px solid transparent;
+        }
+        .nav-dot:hover { transform: scale(1.1); }
+        .nav-dot.answered { background: #1e40af; color: white; }
+        .nav-dot.unanswered { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+        .nav-dot.marked { background: #fef3c7; color: #d97706; border-color: #f59e0b; }
+        .nav-dot.review { background: #fee2e2; color: #dc2626; border-color: #ef4444; }
+        .nav-dot.current { box-shadow: 0 0 0 3px rgba(30,64,175,0.3); }
+        
+        .timer-display {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.05em;
+        }
+        
+        .progress-fill {
+            transition: width 0.3s ease;
+        }
+        
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .result-card { transition: all 0.2s ease; }
+        .result-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .section-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Start Screen -->
+    <div id="startScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-2xl w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.08)] p-8 md:p-12 text-center fade-in">
+            <div class="w-20 h-20 bg-exam-primary/10 rounded-2xl mx-auto mb-6 flex items-center justify-center">
+                <svg class="w-10 h-10 text-exam-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3">UPSC CSE Practice Test</h1>
+            <p class="text-xl text-exam-primary font-semibold mb-6">The Advent of Europeans in India</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 py-6 border-y border-exam-border">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-slate-700">100</div>
+                    <div class="text-sm text-exam-muted">Questions</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-slate-700">60</div>
+                    <div class="text-sm text-exam-muted">Minutes</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-slate-700">+1</div>
+                    <div class="text-sm text-exam-muted">Correct</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-slate-700">0</div>
+                    <div class="text-sm text-exam-muted">Negative</div>
+                </div>
+            </div>
+            
+            <div class="text-left bg-slate-50 rounded-2xl p-5 mb-8 text-sm text-slate-600 space-y-2">
+                <p class="font-semibold text-slate-700 mb-3">Instructions:</p>
+                <p>• This test contains 100 multiple choice questions</p>
+                <p>• Each question has only ONE correct answer</p>
+                <p>• You have 60 minutes to complete the test</p>
+                <p>• Use "Mark for Review" to flag questions you want to revisit</p>
+                <p>• You can navigate between questions using the question panel</p>
+                <p>• Submit when ready to see your detailed results</p>
+            </div>
+            
+            <button onclick="startExam()" class="w-full bg-exam-primary hover:bg-blue-800 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] text-lg">
+                Start Examination
+            </button>
+        </div>
+    </div>
+
+    <!-- Exam Screen -->
+    <div id="examScreen" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="bg-white border-b border-exam-border sticky top-0 z-50 no-print">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-exam-primary/10 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-exam-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-800 text-sm">UPSC CSE Practice Test</div>
+                        <div class="text-xs text-exam-muted">Advent of Europeans in India</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <!-- Timer -->
+                    <div class="text-center">
+                        <div id="timerDisplay" class="timer-display text-2xl font-bold text-exam-primary">60:00</div>
+                        <div class="text-xs text-exam-muted">Time Remaining</div>
+                    </div>
+                    
+                    <!-- Progress -->
+                    <div class="hidden md:block text-center">
+                        <div id="progressText" class="font-semibold text-slate-800">0 / 100</div>
+                        <div class="text-xs text-exam-muted">Answered</div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button onclick="confirmSubmit()" class="bg-exam-success hover:bg-emerald-700 text-white font-semibold py-2 px-5 rounded-lg transition-all duration-200 text-sm">
+                        Submit Test
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="h-1 bg-slate-100">
+                <div id="progressBar" class="progress-fill h-full bg-exam-primary" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 py-6 flex gap-6">
+            <!-- Question Area -->
+            <div class="flex-1">
+                <div id="questionContainer" class="bg-white rounded-2xl shadow-sm border border-exam-border p-6 md:p-8 fade-in">
+                    <!-- Question content will be inserted here -->
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between mt-6 no-print">
+                    <button id="prevBtn" onclick="prevQuestion()" class="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-exam-border text-slate-600 hover:bg-slate-50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Previous
+                    </button>
+                    
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleMarkReview()" id="markReviewBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-exam-warning text-exam-warning hover:bg-amber-50 transition-all duration-200">
+                            <svg id="markIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                            </svg>
+                            <span id="markText">Mark for Review</span>
+                        </button>
+                    </div>
+                    
+                    <button id="nextBtn" onclick="nextQuestion()" class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-exam-primary text-white hover:bg-blue-800 transition-all duration-200">
+                        Next
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Navigator Sidebar -->
+            <div class="hidden lg:block w-72 no-print">
+                <div class="bg-white rounded-2xl shadow-sm border border-exam-border p-5 sticky top-24">
+                    <h3 class="font-semibold text-slate-800 mb-4">Question Navigator</h3>
+                    
+                    <!-- Legend -->
+                    <div class="grid grid-cols-2 gap-2 mb-4 text-xs">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-exam-primary rounded"></div>
+                            <span class="text-exam-muted">Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-slate-200 border border-slate-300 rounded"></div>
+                            <span class="text-exam-muted">Not Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-amber-100 border border-amber-400 rounded"></div>
+                            <span class="text-exam-muted">Marked</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 bg-red-100 border border-red-400 rounded"></div>
+                            <span class="text-exam-muted">Review</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Headers -->
+                    <div class="mb-3">
+                        <div class="text-xs font-semibold text-exam-muted uppercase tracking-wider mb-2">Sections</div>
+                        <div class="space-y-1 text-sm">
+                            <button onclick="jumpToSection(0)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q1-20</span> Portuguese
+                            </button>
+                            <button onclick="jumpToSection(20)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q21-35</span> Dutch & Danes
+                            </button>
+                            <button onclick="jumpToSection(35)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q36-50</span> English
+                            </button>
+                            <button onclick="jumpToSection(50)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q51-60</span> French
+                            </button>
+                            <button onclick="jumpToSection(60)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q61-75</span> Carnatic Wars
+                            </button>
+                            <button onclick="jumpToSection(75)" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                                <span class="text-exam-muted">Q76-100</span> Analysis
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Grid -->
+                    <div class="border-t border-exam-border pt-4">
+                        <div class="text-xs font-semibold text-exam-muted uppercase tracking-wider mb-3">Questions</div>
+                        <div id="questionNav" class="grid grid-cols-5 gap-2">
+                            <!-- Navigation dots will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="border-t border-exam-border mt-4 pt-4">
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div>
+                                <div id="statAnswered" class="font-bold text-exam-success">0</div>
+                                <div class="text-exam-muted">Answered</div>
+                            </div>
+                            <div>
+                                <div id="statMarked" class="font-bold text-exam-warning">0</div>
+                                <div class="text-exam-muted">Marked</div>
+                            </div>
+                            <div>
+                                <div id="statUnanswered" class="font-bold text-exam-muted">100</div>
+                                <div class="text-exam-muted">Left</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="hidden min-h-screen py-8 px-4">
+        <div class="max-w-5xl mx-auto">
+            <!-- Score Summary -->
+            <div class="bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.08)] p-8 md:p-12 mb-8 fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2">Examination Results</h2>
+                    <p class="text-exam-muted">The Advent of Europeans in India</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Score Card -->
+                    <div class="bg-gradient-to-br from-exam-primary to-blue-700 rounded-2xl p-6 text-white text-center">
+                        <div class="text-sm opacity-80 mb-2">Your Score</div>
+                        <div id="scoreDisplay" class="text-5xl font-bold mb-2">0</div>
+                        <div id="scoreOutOf" class="text-lg opacity-80">out of 100</div>
+                        <div id="scorePercent" class="text-sm mt-2 opacity-80">0%</div>
+                    </div>
+                    
+                    <!-- Performance Card -->
+                    <div class="bg-gradient-to-br from-exam-success to-emerald-700 rounded-2xl p-6 text-white text-center">
+                        <div class="text-sm opacity-80 mb-2">Correct Answers</div>
+                        <div id="correctDisplay" class="text-5xl font-bold mb-2">0</div>
+                        <div class="text-sm mt-2 opacity-80">Questions</div>
+                    </div>
+                    
+                    <!-- Time Card -->
+                    <div class="bg-gradient-to-br from-exam-warning to-amber-600 rounded-2xl p-6 text-white text-center">
+                        <div class="text-sm opacity-80 mb-2">Time Taken</div>
+                        <div id="timeTaken" class="text-5xl font-bold mb-2">00:00</div>
+                        <div class="text-sm mt-2 opacity-80">of 60:00 allowed</div>
+                    </div>
+                </div>
+                
+                <!-- Performance Analysis -->
+                <div id="performanceAnalysis" class="bg-slate-50 rounded-2xl p-6 mb-8">
+                    <h3 class="font-semibold text-slate-800 mb-4">Performance Analysis</h3>
+                    <div id="analysisContent" class="space-y-4">
+                        <!-- Analysis content will be inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="reviewAnswers()" class="flex items-center justify-center gap-2 px-6 py-3 bg-exam-primary text-white font-semibold rounded-xl hover:bg-blue-800 transition-all duration-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Review All Answers
+                    </button>
+                    <button onclick="retakeExam()" class="flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 text-slate-700 font-semibold rounded-xl hover:bg-slate-200 transition-all duration-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Retake Test
+                    </button>
+                    <button onclick="window.print()" class="flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 text-slate-700 font-semibold rounded-xl hover:bg-slate-200 transition-all duration-200 no-print">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Print Results
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Detailed Review Section (Hidden by default) -->
+            <div id="detailedReview" class="hidden">
+                <!-- Questions review will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Submit Modal -->
+    <div id="submitModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 fade-in">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-amber-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-exam-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">Submit Examination?</h3>
+                <p id="submitMessage" class="text-exam-muted">You have answered 0 out of 100 questions.</p>
+            </div>
+            <div class="space-y-3">
+                <button onclick="submitExam()" class="w-full bg-exam-success hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200">
+                    Submit & View Results
+                </button>
+                <button onclick="closeSubmitModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-xl transition-all duration-200">
+                    Continue Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const questions = [
+            // Section 1: Portuguese (Q1-20)
+            {
+                section: "The Portuguese in India",
+                q: "Who was the Portuguese navigator who first rounded the Cape of Good Hope in 1487?",
+                options: ["Vasco da Gama", "Bartholomew Dias", "Pedro Alvarez Cabral", "Alfonso de Albuquerque"],
+                answer: 1,
+                explanation: "Bartholomew Dias rounded the Cape of Good Hope in 1487, convinced he had found the sea route to India."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Under the Treaty of Tordesillas (1494), which nation was allowed to claim and occupy territories east of the imaginary line in the Atlantic?",
+                options: ["Spain", "France", "Portugal", "England"],
+                answer: 2,
+                explanation: "The treaty divided the non-Christian world between Portugal (east) and Spain (west)."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which Gujarati pilot assisted Vasco da Gama in reaching the port of Calicut in 1498?",
+                options: ["Abdul Majid", "Ahmed Ibn Majid", "Mahmud Begarha", "Yusuf Adil Shah"],
+                answer: 0,
+                explanation: "Vasco da Gama was helped by a Gujarati pilot named Abdul Majid to reach Calicut."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "What was the title of the Hindu ruler of Calicut who welcomed Vasco da Gama?",
+                options: ["Samuthiri (Zamorin)", "Peshwa", "Nizam", "Adil Shah"],
+                answer: 0,
+                explanation: "The Hindu ruler, known as the Zamorin, accorded a friendly reception to the Portuguese in 1498."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Who was the first Portuguese Governor (Viceroy) in India?",
+                options: ["Alfonso de Albuquerque", "Nino da Cunha", "Francisco de Almeida", "Vasco da Gama"],
+                answer: 2,
+                explanation: "Francisco de Almeida was appointed as the first Governor of India in 1505 for a three-year term."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The 'Blue Water Policy' (cartaze system) is associated with which Portuguese Governor?",
+                options: ["Alfonso de Albuquerque", "Francisco de Almeida", "Nino da Cunha", "Garcia de Noronha"],
+                answer: 1,
+                explanation: "Almeida's policy to establish Portuguese mastery over the Indian Ocean was known as the Blue Water Policy."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "In which year was the decisive Battle of Diu fought, where the Portuguese defeated the combined Egyptian, Gujarat, and Zamorin navies?",
+                options: ["1498", "1505", "1509", "1510"],
+                answer: 2,
+                explanation: "On February 3, 1509, Almeida crushed the combined fleet at the Battle of Diu, changing the course of global maritime trade."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Who is considered the 'Real Founder' of Portuguese power in the East?",
+                options: ["Francisco de Almeida", "Alfonso de Albuquerque", "Vasco da Gama", "Nino da Cunha"],
+                answer: 1,
+                explanation: "Albuquerque is considered the real founder because he secured strategic control over the Indian Ocean."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "From which ruler did Alfonso de Albuquerque capture Goa in 1510?",
+                options: ["Sultan of Bijapur", "Sultan of Golconda", "Ruler of Vijayanagar", "Zamorin of Calicut"],
+                answer: 0,
+                explanation: "Albuquerque acquired Goa from Yusuf Adil Shah, the Sultan of Bijapur, in 1510."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which social practice did Alfonso de Albuquerque abolish in the areas under his influence?",
+                options: ["Polygamy", "Child Marriage", "Sati", "Dowry"],
+                answer: 2,
+                explanation: "An interesting and notable feature of Albuquerque's rule was the abolition of Sati."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which Portuguese Governor shifted the headquarters of the government from Cochin to Goa in 1530?",
+                options: ["Alfonso de Albuquerque", "Nino da Cunha", "Francisco de Almeida", "Martin Alfonso de Souza"],
+                answer: 1,
+                explanation: "Nino da Cunha assumed office in 1529 and shifted the capital to Goa a year later."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The Portuguese lost favour with the Mughals during the reign of Shah Jahan, leading to the siege of which port in 1632?",
+                options: ["Surat", "Diu", "Hooghly", "Chittagong"],
+                answer: 2,
+                explanation: "Forced conversions and slave trade by the Portuguese led Shah Jahan to order the siege of Hooghly in 1632."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which European power was the first to arrive in India and the last to leave?",
+                options: ["British", "Dutch", "French", "Portuguese"],
+                answer: 3,
+                explanation: "The Portuguese arrived in 1498 and left only in 1961 after the Indian government reclaimed Goa."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The 'Cartaz' system introduced by the Portuguese was essentially a:",
+                options: ["Land revenue system", "Religious tax", "Naval trade permit/license", "Military alliance"],
+                answer: 2,
+                explanation: "It was a permit system for ships to enter and trade in the Indian Ocean controlled by the Portuguese."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which fruit/crop was NOT introduced to India by the Portuguese?",
+                options: ["Pineapple", "Cashew nut", "Tobacco", "Wheat"],
+                answer: 3,
+                explanation: "The Portuguese introduced pineapple, papaya, guava, cashew, and tobacco. Wheat is not a Portuguese introduction."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The Portuguese established their first fort at which location?",
+                options: ["Calicut", "Cochin", "Cannanore", "Goa"],
+                answer: 1,
+                explanation: "The first Portuguese fort was established at Cochin in 1503."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which Portuguese Governor encouraged his men to take Indian wives to secure a permanent population?",
+                options: ["Francisco de Almeida", "Alfonso de Albuquerque", "Nino da Cunha", "Vasco da Gama"],
+                answer: 1,
+                explanation: "Albuquerque initiated the policy of marrying with natives to build a loyal local population."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The 'Estado Português da Índia' refers to:",
+                options: ["The Portuguese State of India", "A specific trade treaty", "The Portuguese navy", "The capital Goa"],
+                answer: 0,
+                explanation: "Within the subcontinent, the Portuguese established their colonial administration known as the State of Portuguese India."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "Which city became the Portuguese capital in India after 1530?",
+                options: ["Cochin", "Cannanore", "Goa", "Surat"],
+                answer: 2,
+                explanation: "Goa was declared the capital of the Portuguese empire in the East in 1530."
+            },
+            {
+                section: "The Portuguese in India",
+                q: "The decline of the Portuguese in the 18th century was partly due to the discovery of which new colony?",
+                options: ["Australia", "South Africa", "Brazil", "Philippines"],
+                answer: 2,
+                explanation: "Diversion of Portuguese colonising ambitions towards the West due to the discovery of Brazil weakened their focus on India."
+            },
+            
+            // Section 2: Dutch and Danes (Q21-35)
+            {
+                section: "The Dutch and the Danes",
+                q: "In which year was the Dutch East India Company (VOC) formed?",
+                options: ["1600", "1602", "1605", "1609"],
+                answer: 1,
+                explanation: "The United East India Company of the Netherlands was formed in March 1602."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "Where did the Dutch establish their first factory in India in 1605?",
+                options: ["Surat", "Pulicat", "Masulipatnam", "Cochin"],
+                answer: 2,
+                explanation: "The Dutch arrived in 1602 and established their first factory at Masulipatnam (Andhra) in 1605."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "Which location served as the main Dutch stronghold and headquarters in India until 1690?",
+                options: ["Surat", "Negapatam", "Pulicat", "Chinsura"],
+                answer: 2,
+                explanation: "Pulicat became their main stronghold in 1610 and remained the capital until 1690."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "The Dutch were eventually ousted from India by the English after which battle in 1759?",
+                options: ["Battle of Plassey", "Battle of Wandiwash", "Battle of Bedara (or Hooghly)", "Battle of Buxar"],
+                answer: 2,
+                explanation: "The English defeated the Dutch in the Battle of Bedara/Hooghly in November 1759."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "What was the primary commercial focus of the Dutch in the East?",
+                options: ["Spices of the Indonesian Archipelago", "Textiles of Bengal", "Gold of Africa", "Silk of China"],
+                answer: 0,
+                explanation: "The Dutch were more interested in the hugely profitable Spice Islands of Indonesia than in building an empire in India."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "Which of the following was a major trade item exported by the Dutch from India?",
+                options: ["Opium", "Indigo", "Saltpetre", "All of the above"],
+                answer: 3,
+                explanation: "The Dutch traded in indigo, textiles, silk, saltpetre, opium, and rice."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "The 'Massacre of Amboyna' (1623) refers to the conflict between which two powers?",
+                options: ["Portuguese and Dutch", "Dutch and English", "French and English", "Danes and Portuguese"],
+                answer: 1,
+                explanation: "The Dutch massacred ten Englishmen and nine Japanese in 1623, intensifying Anglo-Dutch rivalry."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "In which year was the Danish East India Company formed?",
+                options: ["1600", "1616", "1620", "1664"],
+                answer: 1,
+                explanation: "The Danes entered India in 1616, forming their East India Company."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "Where was the principal settlement and headquarters of the Danes in India?",
+                options: ["Tranquebar", "Masulipatnam", "Serampore", "Chandernagore"],
+                answer: 2,
+                explanation: "While they founded a factory at Tranquebar, their main settlement was Serampore near Calcutta."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "To which power did the Danes sell all their Indian settlements in 1845?",
+                options: ["French", "Dutch", "British", "Portuguese"],
+                answer: 2,
+                explanation: "Danish factories were never very important and were eventually sold to the British in 1845."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "The Danes are more renowned in Indian history for which activity?",
+                options: ["Naval warfare", "Textile trade", "Missionary activities", "Administrative reforms"],
+                answer: 2,
+                explanation: "The Danes are better known for their missionary work than for commerce in India."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "In 1690, the Dutch capital in India was shifted from Pulicat to:",
+                options: ["Nagapatam", "Cochin", "Surat", "Tuticorin"],
+                answer: 0,
+                explanation: "Nagapatam replaced Pulicat as the Dutch capital in 1690."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "Which Dutch traveler was the first to reach Sumatra and Bantam in 1596?",
+                options: ["Cornelis de Houtman", "Jan Pieterszoon Coen", "Francois Martin", "Thomas Best"],
+                answer: 0,
+                explanation: "Cornelis de Houtman was the first Dutchman to reach the East in 1596."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "The Dutch established a factory at Chinsura in which year?",
+                options: ["1616", "1639", "1653", "1668"],
+                answer: 2,
+                explanation: "The Dutch factory at Chinsura (Bengal) was established in 1653."
+            },
+            {
+                section: "The Dutch and the Danes",
+                q: "The Dutch succeeded in monopolizing the trade of which two items?",
+                options: ["Cotton and Silk", "Black Pepper and Spices", "Gold and Ivory", "Tea and Coffee"],
+                answer: 1,
+                explanation: "They monopolized the trade in black pepper and spices from the Malay Archipelago."
+            },
+            
+            // Section 3: English (Q36-50)
+            {
+                section: "The English in India",
+                q: "Who granted the Royal Charter to the English East India Company on December 31, 1600?",
+                options: ["King James I", "Queen Victoria", "Queen Elizabeth I", "King Charles II"],
+                answer: 2,
+                explanation: "Queen Elizabeth I issued the charter granting exclusive trading rights for fifteen years."
+            },
+            {
+                section: "The English in India",
+                q: "Which English Captain arrived in the court of Mughal Emperor Jahangir in 1609?",
+                options: ["Sir Thomas Roe", "William Hawkins", "Thomas Best", "Job Charnock"],
+                answer: 1,
+                explanation: "Captain William Hawkins (of the ship Hector) arrived at Jahangir's court in April 1609."
+            },
+            {
+                section: "The English in India",
+                q: "Why was William Hawkins initially unsuccessful in establishing a factory at Surat?",
+                options: ["Lack of funds", "Mughal Emperor's hostility", "Opposition from the Portuguese", "Outbreak of plague"],
+                answer: 2,
+                explanation: "Despite his efforts, Hawkins failed to establish a factory due to fierce Portuguese opposition at the Mughal court."
+            },
+            {
+                section: "The English in India",
+                q: "Which naval battle in 1612 impressed Jahangir and paved the way for English trade in Surat?",
+                options: ["Battle of Swally (Thomas Best)", "Battle of Diu", "Battle of Plassey", "Battle of Adyar"],
+                answer: 0,
+                explanation: "Captain Thomas Best defeated the Portuguese off Surat in 1612, impressing the Mughal governor."
+            },
+            {
+                section: "The English in India",
+                q: "Emperor Jahangir issued a farman in 1613 allowing the English to establish a permanent factory at:",
+                options: ["Masulipatnam", "Bombay", "Surat", "Madras"],
+                answer: 2,
+                explanation: "Following Thomas Best's victory, the English were granted permission for a permanent factory at Surat in 1613."
+            },
+            {
+                section: "The English in India",
+                q: "Who was the accredited ambassador of King James I who stayed at Jahangir's court from 1615 to 1619?",
+                options: ["William Hawkins", "Sir Thomas Roe", "Francis Day", "Gerald Aungier"],
+                answer: 1,
+                explanation: "Sir Thomas Roe secured privileges for the English, including permission for factories at Agra, Ahmedabad, and Broach."
+            },
+            {
+                section: "The English in India",
+                q: "The 'Golden Farman' (1632) which allowed the English to trade freely in ports was issued by:",
+                options: ["Emperor Jahangir", "Sultan of Golconda", "Nawab of Bengal", "Raja of Chandragiri"],
+                answer: 1,
+                explanation: "The Sultan of Golconda issued the Golden Farman in 1632 for a payment of 500 pagodas a year."
+            },
+            {
+                section: "The English in India",
+                q: "Who founded the fortified settlement of Madras (Fort St. George) in 1639?",
+                options: ["Francis Day", "Job Charnock", "Thomas Best", "Robert Clive"],
+                answer: 0,
+                explanation: "Francis Day received permission from the ruler of Chandragiri to build the fortified factory at Madras."
+            },
+            {
+                section: "The English in India",
+                q: "How did the English King Charles II acquire the island of Bombay in 1662?",
+                options: ["Through conquest", "Purchase from the Dutch", "As dowry from the Portuguese", "Gift from the Mughal Emperor"],
+                answer: 2,
+                explanation: "Charles II received Bombay as a dowry gift for marrying the Portuguese princess Catherine of Braganza."
+            },
+            {
+                section: "The English in India",
+                q: "Who was the English agent responsible for founding the city of Calcutta in 1690?",
+                options: ["Francis Day", "Job Charnock", "Gerald Aungier", "Josiah Child"],
+                answer: 1,
+                explanation: "Job Charnock established the settlement at Sutanuti, which later became Calcutta."
+            },
+            {
+                section: "The English in India",
+                q: "Which of the following villages was NOT part of the original three consolidated into Calcutta?",
+                options: ["Sutanuti", "Gobindapur", "Kalikata", "Chandernagore"],
+                answer: 3,
+                explanation: "Chandernagore was a French township. Calcutta was formed from Sutanuti, Gobindapur, and Kalikata."
+            },
+            {
+                section: "The English in India",
+                q: "The 'Magna Carta' of the English East India Company is the Farman issued in 1717 by:",
+                options: ["Aurangzeb", "Farrukhsiyar", "Shah Alam II", "Bahadur Shah I"],
+                answer: 1,
+                explanation: "Emperor Farrukhsiyar's farman of 1717 gave the English extensive trade concessions."
+            },
+            {
+                section: "The English in India",
+                q: "Under Farrukhsiyar's Farman, the Company's coins minted at which location were to have currency throughout the Mughal Empire?",
+                options: ["Calcutta", "Madras", "Bombay", "Surat"],
+                answer: 2,
+                explanation: "The farman decreed that Company coins minted at Bombay would be valid currency across the empire."
+            },
+            {
+                section: "The English in India",
+                q: "In 1708, the English companies merged under which final name?",
+                options: ["The Merchant Adventurers", "The United Company of Merchants of England Trading to the East Indies", "British Raj Company", "London Trading House"],
+                answer: 1,
+                explanation: "After years of rivalry, the companies merged in 1708, holding authority until 1858."
+            },
+            {
+                section: "The English in India",
+                q: "The English established their first factory in Eastern India in 1633 at:",
+                options: ["Calcutta", "Hariharpur and Balasore", "Patna", "Qasim Bazar"],
+                answer: 1,
+                explanation: "The first factories in the Mahanadi delta (Odisha) were at Hariharpur and Balasore in 1633."
+            },
+            
+            // Section 4: French (Q51-60)
+            {
+                section: "The French in India",
+                q: "The French were the ______ Europeans to establish trade connections with India.",
+                options: ["First", "Second", "Third", "Last"],
+                answer: 3,
+                explanation: "The French were the last major European power to enter the Indian trade scene."
+            },
+            {
+                section: "The French in India",
+                q: "Who was the French minister responsible for founding the Compagnie des Indes Orientales in 1664?",
+                options: ["Dupleix", "Colbert", "Mazarin", "Richelieu"],
+                answer: 1,
+                explanation: "Colbert, a minister under King Louis XIV, laid the foundation of the French East India Company."
+            },
+            {
+                section: "The French in India",
+                q: "Where did the French establish their first factory in India in 1667/68?",
+                options: ["Pondicherry", "Masulipatnam", "Surat", "Chandernagore"],
+                answer: 2,
+                explanation: "Francois Caron headed the expedition and set up the first French factory at Surat."
+            },
+            {
+                section: "The French in India",
+                q: "Who is regarded as the founder of Pondicherry in 1674?",
+                options: ["Francois Caron", "Francois Martin", "Joseph Dupleix", "Count de Lally"],
+                answer: 1,
+                explanation: "Francois Martin was granted the site in 1673 and developed Pondicherry as the French stronghold."
+            },
+            {
+                section: "The French in India",
+                q: "The French township of Chandernagore was established with permission from which Mughal Subahdar?",
+                options: ["Shaista Khan", "Murshid Quli Khan", "Alivardi Khan", "Mir Qasim"],
+                answer: 0,
+                explanation: "Shaista Khan, the Mughal Subahdar of Bengal, granted permission in 1673."
+            },
+            {
+                section: "The French in India",
+                q: "Which European power captured Pondicherry from the French in 1693?",
+                options: ["English", "Portuguese", "Dutch", "Danes"],
+                answer: 2,
+                explanation: "The Dutch captured Pondicherry in 1693 during their war with the French."
+            },
+            {
+                section: "The French in India",
+                q: "Which treaty restored Pondicherry to the French in 1697?",
+                options: ["Treaty of Paris", "Treaty of Aix-la-Chapelle", "Treaty of Ryswick", "Treaty of Pondicherry"],
+                answer: 2,
+                explanation: "The Treaty of Ryswick restored Pondicherry to the French, though the Dutch held it for two more years."
+            },
+            {
+                section: "The French in India",
+                q: "Joseph François Dupleix was appointed as the Governor-General of Pondicherry in:",
+                options: ["1720", "1739", "1741", "1748"],
+                answer: 2,
+                explanation: "Dupleix became Governor-General in 1741 and played a key role in the Carnatic Wars."
+            },
+            {
+                section: "The French in India",
+                q: "The French EIC abandoned its factories at Surat and Masulipatnam in the early 18th century due to:",
+                options: ["British pressure", "War of Spanish Succession in Europe", "Lack of Indian support", "Maratha raids"],
+                answer: 1,
+                explanation: "European conflicts like the War of Spanish Succession forced the French to abandon several Indian factories."
+            },
+            {
+                section: "The French in India",
+                q: "Which of the following were French possessions in India?",
+                options: ["Mahe and Karaikal", "Yanam and Chandernagore", "Pondicherry", "All of the above"],
+                answer: 3,
+                explanation: "These coastal regions were key centers for French commercial and political influence."
+            },
+            
+            // Section 5: Carnatic Wars (Q61-75)
+            {
+                section: "The Carnatic Wars",
+                q: "The Carnatic Wars were essentially a struggle for supremacy between:",
+                options: ["Portuguese and Dutch", "Dutch and English", "English and French", "Marathas and Mughals"],
+                answer: 2,
+                explanation: "The Carnatic Wars were 18th-century conflicts between the British and French East India Companies."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The First Carnatic War (1740-48) was an extension of which war in Europe?",
+                options: ["Seven Years' War", "War of Spanish Succession", "Austrian War of Succession", "Napoleonic Wars"],
+                answer: 2,
+                explanation: "It was an extension of the Anglo-French conflict in Europe caused by the Austrian War of Succession."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "During the First Carnatic War, the French captured which major English settlement in 1746?",
+                options: ["Bombay", "Madras", "Calcutta", "Surat"],
+                answer: 1,
+                explanation: "Led by Dupleix and La Bourdonnais, the French captured Madras from the English."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The Battle of St. Thome (1746) is significant because it proved:",
+                options: ["The superiority of Indian cavalry", "That a small disciplined European force could defeat a large Indian army", "That the English were masters of land warfare", "The decline of French naval power"],
+                answer: 1,
+                explanation: "A tiny French force under Captain Paradise defeated Nawab Anwar-ud-din's large army."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The First Carnatic War ended with which treaty?",
+                options: ["Treaty of Pondicherry", "Treaty of Paris", "Treaty of Aix-la-Chapelle", "Treaty of Salbai"],
+                answer: 2,
+                explanation: "Signed in 1748, it ended the Austrian War of Succession and returned Madras to the English."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The immediate cause of the Second Carnatic War was:",
+                options: ["Seizure of French ships by the English", "Succession disputes in Hyderabad and the Carnatic", "Capture of Madras", "The Seven Years' War"],
+                answer: 1,
+                explanation: "Rivalry was fueled by interference in the local dynastic disputes of Hyderabad and Carnatic."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "In the Second Carnatic War, Dupleix and the French supported which claimants?",
+                options: ["Nasir Jang and Anwaruddin", "Muzaffar Jang and Chanda Sahib", "Muhammad Ali and Nasir Jang", "Shah Alam II and Mir Qasim"],
+                answer: 1,
+                explanation: "The French-Hyderabad-Carnatic triple alliance supported Muzaffar Jang and Chanda Sahib."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "Which English officer's siege of Arcot (1751) turned the tide of the Second Carnatic War?",
+                options: ["Robert Clive", "Eyre Coote", "Warren Hastings", "Thomas Best"],
+                answer: 0,
+                explanation: "Clive's successful siege of Arcot significantly boosted the English position and Muhammad Ali's claim."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The Second Carnatic War ended with which treaty in 1754?",
+                options: ["Treaty of Aix-la-Chapelle", "Treaty of Paris", "Treaty of Pondicherry", "Treaty of Madras"],
+                answer: 2,
+                explanation: "The treaty ensured non-interference in Indian disputes and recognized Muhammad Ali as Nawab."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The Third Carnatic War (1758-63) coincided with which global conflict?",
+                options: ["World War I", "Seven Years' War", "Thirty Years' War", "American War of Independence"],
+                answer: 1,
+                explanation: "Hostilities resumed in India as a result of the Seven Years' War in Europe."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The decisive battle of the Third Carnatic War fought in 1760 was:",
+                options: ["Battle of Plassey", "Battle of Wandiwash (or Vandavasi)", "Battle of Buxar", "Battle of Ambur"],
+                answer: 1,
+                explanation: "This battle decided which European power would eventually dominate India."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "Who was the British commander who defeated the French at the Battle of Wandiwash?",
+                options: ["Robert Clive", "Eyre Coote", "Count de Lally", "Admiral Watson"],
+                answer: 1,
+                explanation: "Sir Eyre Coote completely dismantled the French army and captured Bussy."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "The Third Carnatic War was concluded by the:",
+                options: ["Treaty of Paris (1763)", "Treaty of Pondicherry", "Treaty of Allahabad", "Treaty of Mangalore"],
+                answer: 0,
+                explanation: "It restored French factories but ended their political influence in India."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "After the Treaty of Paris, the French were allowed to use their Indian settlements only for:",
+                options: ["Military expansion", "Territorial administration", "Commercial purposes (no fortifications)", "Religious proselytization"],
+                answer: 2,
+                explanation: "The treaty banned French fortifications, effectively reducing them to trading enclaves."
+            },
+            {
+                section: "The Carnatic Wars",
+                q: "Which location was the only significant stronghold left with the French by the mid-18th century?",
+                options: ["Calcutta", "Bombay", "Madras", "Pondicherry"],
+                answer: 3,
+                explanation: "While the English had three major presidencies, the French center remained Pondicherry."
+            },
+            
+            // Section 6: Comparative Analysis (Q76-100)
+            {
+                section: "Comparative Analysis",
+                q: "Which European power was the last to leave India in 1961?",
+                options: ["British", "French", "Portuguese", "Dutch"],
+                answer: 2,
+                explanation: "The Portuguese held Goa, Daman, and Diu until 1961."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "What was the primary reason for English success over their European rivals?",
+                options: ["Religious zeal", "Naval superiority", "Support from the Marathas", "Policy of non-interference"],
+                answer: 1,
+                explanation: "Their advanced navy disrupted rivals' sea links and allowed efficient transport of supplies."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Unlike the English EIC, the French and Portuguese trading companies were:",
+                options: ["Private joint-stock companies", "State-controlled and feudalistic", "Cooperative societies", "Owned by the Indian rulers"],
+                answer: 1,
+                explanation: "Lack of autonomy and public interest hindered their performance compared to the English."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which battle confirmed British military supremacy over Indian and European rivals alike?",
+                options: ["Battle of Diu", "Battle of Wandiwash", "Battle of Buxar", "Battle of Ambur"],
+                answer: 2,
+                explanation: "While Wandiwash ousted the French, Buxar confirmed British supremacy over the Mughals and Bengal."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The practice of taking part in the quarrels of Indian princes to acquire territory was first initiated by:",
+                options: ["Robert Clive", "Joseph François Dupleix", "Warren Hastings", "Alfonso de Albuquerque"],
+                answer: 1,
+                explanation: "Dupleix perfected the strategy of supporting rival claimants to gain political influence."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Chronologically arrange the arrival of European powers in India:",
+                options: ["Portuguese, English, Dutch, French", "Portuguese, Dutch, English, French", "Dutch, Portuguese, English, French", "Portuguese, English, French, Dutch"],
+                answer: 1,
+                explanation: "Portuguese (1498), Dutch (1602), English (1600/1608), French (1664)."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which European power sold its factories to the British in 1845?",
+                options: ["Dutch", "Danes", "French", "Portuguese"],
+                answer: 1,
+                explanation: "The Danes sold Serampore and Tranquebar to the British as their ventures were insignificant."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The English received the 'Farman' to trade duty-free in Bengal from Aurangzeb in which year?",
+                options: ["1613", "1651", "1667", "1717"],
+                answer: 2,
+                explanation: "Aurangzeb issued the farman in 1667, followed by a later imperial order in 1691."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which of the following was NOT a reason for Portuguese decline?",
+                options: ["Discovery of Brazil", "Religious intolerance (Inquisition)", "Strong Mughal navy", "Emergence of Marathas"],
+                answer: 2,
+                explanation: "The Mughals generally neglected sea power."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The British law of 1813 significantly impacted which Indian industry by prohibiting ships below 350 tonnes?",
+                options: ["Textile", "Ship-building", "Iron and Steel", "Handicrafts"],
+                answer: 1,
+                explanation: "This law effectively shut down many Bengal-built ships on Indo-British routes."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "What was the impact of the Industrial Revolution on English dominance in India?",
+                options: ["Weakened their hold due to labor strikes", "Provided advanced technology and superior weaponry", "Made them lose interest in Indian textiles", "Forced them to focus only on agricultural trade"],
+                answer: 1,
+                explanation: "It gave them an edge in military skill, discipline, and stable government resources."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Who among the following was known as the 'Navigator'?",
+                options: ["Vasco da Gama", "Prince Henry of Portugal", "Christopher Columbus", "Ferdinand Magellan"],
+                answer: 1,
+                explanation: "Prince Henry supported sea route exploration to find India."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which location became the 'Nerve Centre' of French power in India?",
+                options: ["Surat", "Chandernagore", "Pondicherry", "Mahe"],
+                answer: 2,
+                explanation: "Pondicherry flourished under Francois Martin and remained the French stronghold."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "In Eastern India, the English opened their first factory in Orissa (1633) at:",
+                options: ["Calcutta", "Patna", "Hariharpur", "Chittagong"],
+                answer: 2,
+                explanation: "They extended activities to the Mahanadi delta in 1633."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The British victory over the Spanish Armada in 1588 had what effect?",
+                options: ["Encouraged them to seek direct trade with the East", "Led to the immediate colonization of America", "Resulted in an alliance with Portugal", "Caused them to avoid sea voyages"],
+                answer: 0,
+                explanation: "It generated a new sense of enterprise and ambition in the British sailors."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which European power's settlements were characterized as 'State-controlled and feudalistic'?",
+                options: ["English", "French and Portuguese", "Dutch and Danes", "None of the above"],
+                answer: 1,
+                explanation: "These companies lacked public interest and financial autonomy."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The Battle of Wandiwash was fought between:",
+                options: ["Robert Clive and Dupleix", "Eyre Coote and Count de Lally", "Thomas Roe and Jahangir", "Albuquerque and Yusuf Adil Shah"],
+                answer: 1,
+                explanation: "This 1760 battle was the final blow to the French in India."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which of the following is correct regarding the Dutch settlements?",
+                options: ["They never had a factory in Bengal", "Their first factory was in Pulicat", "Pulicat was their capital until 1690", "They sold all centers to the Portuguese in 1759"],
+                answer: 2,
+                explanation: "Pulicat served as their main stronghold before Nagapatam."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The English established a factory at Madras on land leased from a representative of:",
+                options: ["The Mughal Emperor", "The Vijayanagara Empire (Chandragiri)", "The Maratha Empire", "The Sultan of Bijapur"],
+                answer: 1,
+                explanation: "Francis Day received the lease from the ruler of Chandragiri (part of the declining Vijayanagara empire)."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Who was the last major European power to enter India for trade?",
+                options: ["Dutch", "Danes", "French", "English"],
+                answer: 2,
+                explanation: "The French East India Company was formed in 1664, arriving long after the others."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The Portuguese influence in Bengal centered around which port?",
+                options: ["Calcutta", "Chittagong", "Hooghly", "Tamluk"],
+                answer: 2,
+                explanation: "Hooghly became a key center for Portuguese nationals in Bengal."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Which battle decided that the English, and not the French, would become masters of India?",
+                options: ["Battle of Plassey", "Battle of Buxar", "Third Carnatic War (Wandiwash)", "Battle of Diu"],
+                answer: 2,
+                explanation: "The three Carnatic wars decided the outcome of the Anglo-French struggle for supremacy."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "Under Farrukhsiyar's Farman, the EIC's trade in Bengal was exempted from duties for an annual payment of:",
+                options: ["3,000 rupees", "10,000 rupees", "500 pagodas", "50,000 rupees"],
+                answer: 0,
+                explanation: "The farman allowed duty-free trade in Bengal for a payment of 3,000 rupees annually."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "The first factory of the English EIC in South India (Masulipatnam) was established in:",
+                options: ["1600", "1611", "1613", "1639"],
+                answer: 1,
+                explanation: "While Surat was their first attempt, Masulipatnam was where they successfully started in the South."
+            },
+            {
+                section: "Comparative Analysis",
+                q: "By the end of the 18th century, which power emerged as the most successful and powerful in India?",
+                options: ["Marathas", "French", "English", "Sikhs"],
+                answer: 2,
+                explanation: "Due to naval superiority, sound finances, and stable government, the English outperformed all rivals."
+            }
+        ];
+
+        // State variables
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let markedForReview = new Array(questions.length).fill(false);
+        let timeRemaining = 60 * 60; // 60 minutes in seconds
+        let timerInterval = null;
+        let startTime = null;
+
+        // Initialize
+        function startExam() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            startTime = Date.now();
+            renderQuestionNav();
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+            
+            // Change color when time is running low
+            if (timeRemaining <= 300) {
+                document.getElementById('timerDisplay').classList.add('text-red-600');
+            }
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            
+            questions.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'nav-dot';
+                dot.textContent = index + 1;
+                dot.onclick = () => jumpToQuestion(index);
+                
+                updateNavDot(dot, index);
+                
+                if (index === currentQuestion) {
+                    dot.classList.add('current');
+                }
+                
+                nav.appendChild(dot);
+            });
+        }
+
+        function updateNavDot(dot, index) {
+            dot.className = 'nav-dot';
+            
+            if (markedForReview[index]) {
+                dot.classList.add('marked');
+            } else if (userAnswers[index] !== null) {
+                dot.classList.add('answered');
+            } else {
+                dot.classList.add('unanswered');
+            }
+            
+            if (index === currentQuestion) {
+                dot.classList.add('current');
+            }
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            // Determine section badge color
+            let sectionColor = 'bg-blue-100 text-blue-700';
+            if (q.section.includes('Dutch') || q.section.includes('Danes')) sectionColor = 'bg-green-100 text-green-700';
+            else if (q.section.includes('English')) sectionColor = 'bg-purple-100 text-purple-700';
+            else if (q.section.includes('French')) sectionColor = 'bg-red-100 text-red-700';
+            else if (q.section.includes('Carnatic')) sectionColor = 'bg-amber-100 text-amber-700';
+            else if (q.section.includes('Comparative')) sectionColor = 'bg-slate-100 text-slate-700';
+            
+            let optionsHtml = q.options.map((opt, i) => `
+                <button class="option-btn w-full text-left p-4 rounded-xl border-2 border-exam-border ${userAnswers[currentQuestion] === i ? 'selected' : ''} transition-all duration-200"
+                        onclick="selectOption(${i})">
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center font-semibold text-sm ${userAnswers[currentQuestion] === i ? 'bg-exam-primary text-white' : 'text-exam-muted'}">${String.fromCharCode(65 + i)}</span>
+                        <span class="pt-1">${opt}</span>
+                    </div>
+                </button>
+            `).join('');
+            
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <span class="section-badge ${sectionColor}">${q.section}</span>
+                    <span class="text-sm text-exam-muted">Question ${currentQuestion + 1} of ${questions.length}</span>
+                </div>
+                
+                <h2 class="text-xl font-semibold text-slate-800 mb-6 leading-relaxed">${q.q}</h2>
+                
+                <div class="space-y-3">
+                    ${optionsHtml}
+                </div>
+            `;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? 'Finish' : 'Next';
+            
+            // Update mark for review button
+            updateMarkReviewButton();
+            
+            // Update stats
+            updateStats();
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+            renderQuestionNav();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                renderQuestionNav();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                renderQuestionNav();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestion = index;
+            renderQuestion();
+            renderQuestionNav();
+        }
+
+        function jumpToSection(startIndex) {
+            currentQuestion = startIndex;
+            renderQuestion();
+            renderQuestionNav();
+        }
+
+        function toggleMarkReview() {
+            markedForReview[currentQuestion] = !markedForReview[currentQuestion];
+            updateMarkReviewButton();
+            renderQuestionNav();
+        }
+
+        function updateMarkReviewButton() {
+            const btn = document.getElementById('markReviewBtn');
+            const text = document.getElementById('markText');
+            const icon = document.getElementById('markIcon');
+            
+            if (markedForReview[currentQuestion]) {
+                text.textContent = 'Marked';
+                btn.classList.add('bg-amber-50');
+                icon.setAttribute('fill', 'currentColor');
+            } else {
+                text.textContent = 'Mark for Review';
+                btn.classList.remove('bg-amber-50');
+                icon.setAttribute('fill', 'none');
+            }
+        }
+
+        function updateStats() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const marked = markedForReview.filter(m => m).length;
+            const unanswered = questions.length - answered;
+            
+            document.getElementById('progressText').textContent = `${answered} / ${questions.length}`;
+            document.getElementById('progressBar').style.width = `${(answered / questions.length) * 100}%`;
+            document.getElementById('statAnswered').textContent = answered;
+            document.getElementById('statMarked').textContent = marked;
+            document.getElementById('statUnanswered').textContent = unanswered;
+        }
+
+        function confirmSubmit() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('submitMessage').textContent = 
+                `You have answered ${answered} out of ${questions.length} questions.`;
+            document.getElementById('submitModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('submitModal').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            showResults();
+        }
+
+        function showResults() {
+            // Calculate score
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+            
+            questions.forEach((q, i) => {
+                if (userAnswers[i] === null) {
+                    unanswered++;
+                } else if (userAnswers[i] === q.answer) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+            
+            const percentage = Math.round((correct / questions.length) * 100);
+            const timeTaken = 60 * 60 - timeRemaining;
+            const minutesTaken = Math.floor(timeTaken / 60);
+            const secondsTaken = timeTaken % 60;
+            
+            // Update displays
+            document.getElementById('scoreDisplay').textContent = correct;
+            document.getElementById('scorePercent').textContent = `${percentage}%`;
+            document.getElementById('correctDisplay').textContent = correct;
+            document.getElementById('timeTaken').textContent = 
+                `${String(minutesTaken).padStart(2, '0')}:${String(secondsTaken).padStart(2, '0')}`;
+            
+            // Performance analysis
+            const analysis = document.getElementById('analysisContent');
+            analysis.innerHTML = `
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-exam-success">${correct}</div>
+                        <div class="text-sm text-exam-muted">Correct Answers</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-exam-error">${wrong}</div>
+                        <div class="text-sm text-exam-muted">Wrong Answers</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-exam-muted">${unanswered}</div>
+                        <div class="text-sm text-exam-muted">Unanswered</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-4 rounded-xl ${percentage >= 70 ? 'bg-green-50 text-green-800' : percentage >= 40 ? 'bg-amber-50 text-amber-800' : 'bg-red-50 text-red-800'}">
+                    <p class="font-semibold">
+                        ${percentage >= 70 ? 'Excellent Performance! Keep it up!' : 
+                          percentage >= 40 ? 'Good Effort! Review the explanations to improve.' : 
+                          'Keep Studying! Focus on the sections you found difficult.'}
+                    </p>
+                </div>
+            `;
+        }
+
+        function reviewAnswers() {
+            const container = document.getElementById('detailedReview');
+            container.classList.remove('hidden');
+            
+            let html = '<div class="space-y-6">';
+            
+            questions.forEach((q, i) => {
+                const userAnswer = userAnswers[i];
+                const isCorrect = userAnswer === q.answer;
+                const isUnanswered = userAnswer === null;
+                
+                let statusClass = isUnanswered ? 'bg-slate-50 border-slate-200' : 
+                                  isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200';
+                let statusIcon = isUnanswered ? '⏸️' : isCorrect ? '✓' : '✗';
+                let statusText = isUnanswered ? 'Unanswered' : isCorrect ? 'Correct' : 'Incorrect';
+                
+                let optionsHtml = q.options.map((opt, optIndex) => {
+                    let classes = 'p-3 rounded-lg border transition-all';
+                    if (optIndex === q.answer) {
+                        classes += ' bg-green-100 border-green-300 text-green-800';
+                    } else if (optIndex === userAnswer && userAnswer !== q.answer) {
+                        classes += ' bg-red-100 border-red-300 text-red-800';
+                    } else {
+                        classes += ' bg-white border-gray-200 text-gray-600';
+                    }
+                    
+                    return `<div class="${classes}">
+                        <span class="font-semibold">${String.fromCharCode(65 + optIndex)}.</span> ${opt}
+                        ${optIndex === q.answer ? ' <span class="text-green-600 ml-1">✓</span>' : ''}
+                        ${optIndex === userAnswer && userAnswer !== q.answer ? ' <span class="text-red-600 ml-1">✗</span>' : ''}
+                    </div>`;
+                }).join('');
+                
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm border ${statusClass} p-6 result-card">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-lg font-bold text-slate-800">Q${i + 1}.</span>
+                                <span class="text-xs section-badge bg-blue-100 text-blue-700 ml-2">${q.section}</span>
+                            </div>
+                            <span class="text-2xl">${statusIcon}</span>
+                        </div>
+                        
+                        <p class="text-slate-700 mb-4 font-medium">${q.q}</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            ${optionsHtml}
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                            <p class="text-sm font-semibold text-blue-800 mb-2">Explanation:</p>
+                            <p class="text-sm text-blue-700">${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+            
+            // Scroll to results
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function retakeExam() {
+            // Reset state
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            markedForReview = new Array(questions.length).fill(false);
+            timeRemaining = 60 * 60;
+            
+            // Hide results, show exam
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('detailedReview').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            
+            // Reset timer display
+            document.getElementById('timerDisplay').classList.remove('text-red-600');
+            
+            // Reinitialize
+            renderQuestionNav();
+            renderQuestion();
+            startTimer();
+        }
+    </script>
+</body>
+</html>
